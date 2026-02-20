@@ -1,0 +1,216 @@
+
+header{
+    background-color: rebeccapurple;
+    padding: 50px 100px;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-evenly;
+    color: azure;
+    font-size: xxx-large;
+
+}
+
+footer{
+    background-color: rebeccapurple;
+    padding: 50px 100px;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    color: azure;
+}
+
+.user-heading{
+    background-color: black;
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    color: silver;
+    width: 100%;
+
+}
+
+
+.user-list{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 10px 0;
+    background: black;
+    color: white;
+    text-align: center;
+    font-size: 16pt;
+    width: 100%;
+}
+
+.user-card {
+    background-color: black;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    width: 300px;                 /* fixed width for each card */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background-image: url('images/user-grid.jpg');
+    overflow: hidden;           /* ensures image doesn't overflow */
+
+}
+
+
+
+.user-add {
+    background-color: black;
+    color: white;
+
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    width: 100%;                 /* fixed width for each card */
+    display: flex;
+    height: 20%;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+}
+
+
+body, html {
+    display: flex;
+    flex-wrap: wrap;
+    background: black;
+    align-items: center;
+    justify-content: center;
+    color: black;
+    font-family: Monaco;
+    width: 100%;
+
+}
+
+p {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color:silver;
+    pading: 100px
+}
+
+.list-movies-title {
+    padding: 10px 0;
+    background: black;
+    color: white;
+    text-align: center;
+    font-size: 16pt;
+    width: 100%;
+}
+
+.movie-grid {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;    /* center the items horizontally */
+    flex-wrap: wrap;            /* allows items to wrap to the next line */
+    gap: 20px;                  /* space between movie cards */
+    max-width: 1200px;          /* keeps content nicely centered */
+}
+
+.movie-grid li {
+    padding: 10px 15px;
+    text-align: left;
+}
+
+.movie {
+    background-color: black;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    width: 300px;                 /* fixed width for each card */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.movie-title,
+.movie-year {
+    font-size: 0.8em;
+    text-align: center;
+}
+
+.movie-title {
+    margin-top: 10px;
+}
+
+.movie-year {
+    color: #999;
+}
+
+.movie-director {
+    color: #995;
+}
+.movie-poster {
+    width: 200px;
+    height: 300px;
+    object-fit: cover;            /* ensures all images are uniform */
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.flashes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+    width: 100%;
+}
+
+.flashes li {
+    padding: 10px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.flashes li.success {
+    background-color: black;
+    color: green;
+}
+
+.flashes li.error {
+    background-color: black;
+    color: red;
+}
+
+/* Base button style */
+button {
+  background-color: #6A0DAD;   /* deep purple */
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;   /* smooth hover animation */
+}
+
+/* Hover effect */
+button:hover {
+  background-color: #9b30ff;   /* lighter purple on hover */
+  transform: translateY(-2px); /* subtle lift effect */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* shadow on hover */
+}
+
+/* Optional: pressed/click effect */
+button:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}

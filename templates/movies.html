@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jewels of Cinema</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+</head>
+<body>
+
+<header>
+    Jewels of Cinema
+    <img src="/static/images/userlogo.jpg" alt="Website logo" width="150" height="100">
+</header>
+
+<!-- Flash messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <ul class="flashes" id="flash-messages">
+      {% for category, message in messages %}
+        <li class="{{ category }}">{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
+<div class="list-movies-title">
+  <a href="{{ url_for('display_users') }}">⬅ Back to Users</a>
+  <h1>Movies for {{ user.name }}</h1>
+
+  <!-- Movies Grid -->
+  <ol class="movie-grid">
+    {% if movies %}
+      {% for movie in movies %}
+      <li>
+        <div class="movie">
+          <h3 class="movie-title">{{ movie.name }}</h3>
+          <p class="movie-director">Director: {{ movie.director or 'N/A' }}</p>
+          <p class="movie-year">Year: {{ movie.year or 'N/A' }}</p>
+
+          <img class="movie-poster" src="{{ movie.poster_url }}" alt="Cover for {{ movie.name }}">
+
+          <!-- Delete Form -->
+          <form id="deleteForm-{{ movie.id }}"
+                action="{{ url_for('remove_movie', movie_id=movie.id, user_id=user.id) }}"
+                method="POST">
+              <input type="hidden" name="password" id="deletePassword-{{ movie.id }}">
+              <button type="button" onclick="openPasswordModal('delete', '{{ movie.id }}')">Delete</button>
+          </form>
+
+          <!-- Update Form -->
+          <form id="updateForm-{{ movie.id }}"
+                action="{{ url_for('update_movie', movie_id=movie.id, user_id=user.id) }}"
+                method="POST">
+              <input type="text" name="new_title" placeholder="New title">
+              <input type="hidden" name="password" id="updatePassword-{{ movie.id }}">
+              <button type="button" onclick="openPasswordModal('update', '{{ movie.id }}')">Update</button>
+          </form>
+        </div>
+      </li>
+      {% endfor %}
+    {% else %}
+      <p>No movies added yet.</p>
+    {% endif %}
+  </ol>
+
+  <!-- Add New Movie -->
+  <form action="{{ url_for('add_movie', user_id=user.id) }}" method="POST" class="add-movie-form">
+    <label for="movie">Movie Title:</label>
+    <input type="text" id="movie" name="movie" required><br><br>
+
+    <label for="year">Year (optional):</label>
+    <input type="text" id="year" name="year"><br><br>
+
+    <button type="submit">Add Movie</button>
+  </form>
+</div>
+
+<footer>© 2025 MovieApp. All rights reserved.</footer>
+
+<!-- Flash Auto-hide -->
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  const flashContainer = document.getElementById('flash-messages');
+  if (flashContainer) {
+    setTimeout(() => {
+      flashContainer.style.opacity = '0';
+      setTimeout(() => flashContainer.style.display = 'none', 1000);
+    }, 10000);
+  }
+});
+</script>
+
+<!-- Password Modal -->
+<div id="passwordModal" style="
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background-color:rgba(0,0,0,0.5);
+  justify-content:center;
+  align-items:center;
+">
+  <div style="
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+    width:300px;
+  ">
+    <h3 id="modalTitle">Enter Password</h3>
+    <input type="password" id="modalPassword" placeholder="Enter password" style="
+      width:90%;
+      padding:8px;
+      margin:10px 0;
+    ">
+    <div style="display:flex; justify-content:center; gap:10px;">
+      <button onclick="submitPassword()">OK</button>
+      <button onclick="cancelPassword()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- JavaScript for Modal Actions -->
+<script>
+let currentAction = null;
+let currentMovieId = null;
+
+function openPasswordModal(action, movieId) {
+  currentAction = action;
+  currentMovieId = movieId;
+  document.getElementById('modalTitle').textContent =
+      action === 'delete' ? 'Confirm Deletion' : 'Confirm Update';
+  document.getElementById('modalPassword').value = '';
+  document.getElementById('passwordModal').style.display = 'flex';
+}
+
+function submitPassword() {
+  const password = document.getElementById('modalPassword').value;
+  if (!password.trim()) {
+    alert("Password cannot be empty!");
+    return;
+  }
+
+  const inputId = currentAction === 'delete'
+      ? `deletePassword-${currentMovieId}`
+      : `updatePassword-${currentMovieId}`;
+  const formId = currentAction === 'delete'
+      ? `deleteForm-${currentMovieId}`
+      : `updateForm-${currentMovieId}`;
+
+  document.getElementById(inputId).value = password;
+  document.getElementById(formId).submit();
+  document.getElementById('passwordModal').style.display = 'none';
+}
+
+function cancelPassword() {
+  document.getElementById('passwordModal').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
